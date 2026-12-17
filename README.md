@@ -58,10 +58,16 @@ All tools enforce access control rules before returning data.
 
 ## Installation
 
-### Method 1: BRAT (Beta)
+### Community Plugins (recommended)
+
+On desktop, open [MCP Server in the Obsidian community directory](https://community.obsidian.md/plugins/mcp-server), open it in Obsidian, then select **Install** and **Enable**.
+
+### BRAT (Beta)
 1.  Install **BRAT** from Community Plugins.
 2.  Add Beta Plugin: `Leonezz/obsidian-mcp-server`
-3.  Enable "Obsidian MCP Server".
+3.  Enable **MCP Server**.
+
+Tried MCP Server? [Tell me how you found it and what you tried](https://github.com/Leonezz/obsidian-mcp-server/issues/63). Two lines are enough, even if setup failed.
 
 ## Configuration
 1.  Go to **Settings -> Obsidian MCP Server**.
