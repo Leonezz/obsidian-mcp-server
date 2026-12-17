@@ -93,6 +93,7 @@ for(const [path,title,desc,body] of pages){
  writeFileSync('public/'+path+'index.html',`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${desc}"><link rel="canonical" href="${base+path}">
+${path?'':'<meta name="google-site-verification" content="JestxvuHQvaaCAan17reXWjuHr2GiyZAx4kqCk-JRWo">'}
 <meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${base+path}">
 <link rel="stylesheet" href="${root}style.css">${path?'':'<script type="application/ld+json">'+JSON.stringify(schema)+'</script>'}</head>
 <body><header><a class="brand" href="${root}"><b>◈</b> Obsidian MCP Server</a><nav><a href="${root}getting-started/">Setup</a><a href="${root}#clients">Clients</a><a href="${root}faq/">FAQ</a><a href="${root}troubleshooting/">Troubleshooting</a></nav></header>
