@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+body{margin:auto;width:min(1140px,90%);background:#faf9f5;color:#22202b;font:17px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}
+header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+header,footer{padding:24px 0;border-bottom:1px solid #dcd9d1;font-size:15px}
+footer{border-top:1px solid #dcd9d1;margin-top:86px}
+a,em,b,code{color:#6142ba}
+a{font-weight:550;text-underline-offset:4px}
+header a,.row,footer a{text-decoration:none;color:inherit}
+a:hover{text-decoration:underline}
+.brand{font-size:19px;letter-spacing:-.6px;font-weight:700}
+b{font-size:27px;vertical-align:middle}
+section{display:grid;grid-template-columns:1.16fr 1fr;align-items:center;gap:6%;margin:80px 0}
+small,code,pre{font:14px/1.65 ui-monospace,monospace}
+small{font-size:12px;letter-spacing:1.2px}
+h1,h2,.paper strong{font:normal clamp(50px,6vw,88px)/1 Georgia,serif;letter-spacing:-.055em;margin:24px 0}
+h2,.paper strong{font-size:34px;letter-spacing:-.035em}
+h2{margin:54px 0 18px}
+p{color:#504e5a;max-width:65ch}
+.cta{display:inline-block;background:#593ac0;color:white;text-decoration:none;border-radius:10px;padding:13px 21px;margin:14px 18px 14px 0}
+aside{background:radial-gradient(#c4b9ed 1px,transparent 1px) 0 0/15px 15px,#e7e2fa;padding:8%;border-radius:24px}
+.paper,.reply,.question{padding:20px;background:white;border-radius:14px;box-shadow:0 8px 22px #37207112;margin-top:19px;font-size:16px}
+.paper{transform:rotate(-2deg);margin-right:7%}
+.paper strong{font-size:26px}
+aside p{margin:6px 0 0}
+.question{background:#382862;color:white;width:fit-content;margin-left:auto;padding:11px 18px}
+.reply{margin-right:9%}
+.row{border-top:1px solid #dad7d0;padding:15px 0}
+span{color:#6142ba}
+article{max-width:740px;margin:70px auto}
+article h1{font-size:clamp(43px,5vw,66px)}
+pre,blockquote{white-space:pre-wrap;border-radius:12px;background:#ece8fc;padding:20px;margin:22px 0}
+@media(max-width:800px){section{display:block;margin:44px 0}aside{margin-top:32px}nav,footer{gap:12px;font-size:13px}header{gap:10px}article{margin:44px auto}}
