@@ -1,10 +1,25 @@
 # Obsidian MCP Server
 
-**Give your AI Agents a seat at the table.**
+**Obsidian MCP Server** connects Claude Code, Cursor and other AI clients to your notes through the Model Context Protocol (MCP). The **MCP Server** plugin (`mcp-server`) runs inside Obsidian Desktop and serves Streamable HTTP locally. Clients can search your vault, read the active note and update daily notes.
 
-This plugin runs a local **Model Context Protocol (MCP)** server inside Obsidian. It allows external AI tools (like Claude Desktop, Cursor, or CLI agents) to connect to Obsidian, read your active context, and perform actions directly within the app.
+[Install from Community Plugins](https://community.obsidian.md/plugins/mcp-server) · [Client setup](#usage-with-mcp-clients) · [Share feedback](https://github.com/Leonezz/obsidian-mcp-server/issues/63)
 
-> ⚠️ **Status:** Beta (Production Ready Logic).
+> **Status:** Beta
+
+## Quick start
+
+1. Install and enable **MCP Server** in Obsidian Desktop. Keep Obsidian open.
+2. Check the port in the plugin settings. The default endpoint is `http://localhost:27123/mcp`. Enter your token locally wherever the examples show `YOUR_TOKEN`. Keep it out of chats and version control.
+3. Follow the setup for [Claude Code](#claude-code), [Cursor](#cursor), [Windsurf](#windsurf), [Claude Desktop](#claude-desktop) or [OpenClaw](#openclaw).
+4. Open a sample note and ask: “Use the Obsidian MCP tool `get_active_file` to summarize this note in three bullets.” Check the tool call and compare the summary with the note.
+
+## FAQ
+
+**Do I need a separate server?** The plugin hosts the server while Obsidian is running. Clients that need a transport bridge can use a proxy, as shown in the Claude Desktop example.
+
+**Can I write to today's daily note?** Yes. Try “Show me the action items from this note, then wait for my approval before using `append_daily_note` to add them to today's daily note.”
+
+**What if the client can't connect?** Check that the plugin is enabled, the port matches the settings and the URL ends in `/mcp`. For authentication errors, check the Bearer token locally.
 
 ## Features
 
@@ -198,9 +213,7 @@ Any MCP client that supports Streamable HTTP can connect using:
 
 If you are an AI Agent helping a user connect to this MCP server:
 
-1.  **Verify Installation:** Check that the user has Obsidian running with the `obsidian-mcp-server` plugin enabled.
-2.  **Retrieve Connection Info:** Ask the user for:
-    *   The **Server Port** (default `27123`).
-    *   The **Auth Token** (from Obsidian Settings), unless they have disabled authentication.
-3.  **Detect Client:** Determine which MCP client the user is running (Claude Code, Cursor, Windsurf, Claude Desktop, etc.) and use the matching configuration format from the sections above.
-4.  **Configure & Restart:** Insert the server definition into the appropriate config file and tell the user to restart their MCP client.
+1. Confirm that Obsidian Desktop is running with **MCP Server** (plugin ID `mcp-server`) enabled.
+2. Identify the client and use its configuration example above. Check the configured port (default `27123`) and path (`/mcp`).
+3. Leave `YOUR_TOKEN` in examples. Ask the user to replace it locally. Never request a token in chat or include it in logs or commits.
+4. Have the user reconnect the client and test `get_active_file` on a sample note before attempting writes.
