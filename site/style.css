@@ -30,3 +30,12 @@ article{max-width:740px;margin:70px auto}
 article h1{font-size:clamp(43px,5vw,66px)}
 pre,blockquote{white-space:pre-wrap;border-radius:12px;background:#ece8fc;padding:20px;margin:22px 0}
 @media(max-width:800px){section{display:block;margin:44px 0}aside{margin-top:32px}nav,footer{gap:12px;font-size:13px}header{gap:10px}article{margin:44px auto}}
+details{border-top:1px solid #d8d4e2;padding:16px 0}
+summary{cursor:pointer;font-size:21px;font-weight:600}
+summary::marker{color:#6142ba}
+.prompt{padding:20px 24px;background:#efede5;border-radius:14px;margin:22px 0}
+.prompt p{margin:8px 0 15px}
+button{background:#593ac0;color:white;padding:11px 16px;font:600 15px system-ui;border:0;border-radius:9px;cursor:pointer}
+button:hover{background:#412498}
+details[open]{max-width:100%}
+details pre{max-width:760px}

@@ -2,7 +2,7 @@
 
 **Obsidian MCP Server** connects Claude Code, Cursor and other AI clients to your notes through the Model Context Protocol (MCP). The **MCP Server** plugin (`mcp-server`) runs inside Obsidian Desktop and serves Streamable HTTP locally. Clients can search your vault, read the active note and update daily notes.
 
-[Install from Community Plugins](https://community.obsidian.md/plugins/mcp-server) · [Client setup](#usage-with-mcp-clients) · [Share feedback](https://github.com/Leonezz/obsidian-mcp-server/issues/63)
+[Install from Community Plugins](https://community.obsidian.md/plugins/mcp-server) · [Client guides and agent prompts](https://obsidian-mcp.zhuwenq.cc/#clients) · [Share feedback](https://github.com/Leonezz/obsidian-mcp-server/issues/63)
 
 > **Status:** Beta
 
