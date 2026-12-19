@@ -1,10 +1,10 @@
 import * as crypto from "crypto";
 import { App, Notice, PluginSettingTab, Setting } from "obsidian";
+import { isServerPort, localEndpoint } from "./types";
 import type McpPlugin from "./main";
 
 export class McpSettingTab extends PluginSettingTab {
   private plugin: McpPlugin;
-  private portRestartTimeout: number | null = null;
 
   constructor(app: App, plugin: McpPlugin) {
     super(app, plugin);
@@ -16,31 +16,42 @@ export class McpSettingTab extends PluginSettingTab {
     containerEl.empty();
     new Setting(containerEl).setName("Server").setHeading();
 
-    // --- Server Section ---
+    const endpoint = new Setting(containerEl)
+      .setName("Local URL")
+      .setDesc(localEndpoint(this.plugin.settings.port))
+      .addButton((button) => button.setButtonText("Copy URL").onClick(async () => {
+        try {
+          await navigator.clipboard.writeText(localEndpoint(this.plugin.settings.port));
+          new Notice("Local URL copied");
+        } catch {
+          new Notice("Copy the local URL from settings manually.");
+        }
+      }));
+
+    let draftPort = String(this.plugin.settings.port);
     new Setting(containerEl)
       .setName("Server port")
-      .setDesc(
-        "Port to listen on (1024-65535). Default: 27123. Server restarts on change.",
-      )
-      .addText((text) =>
-        text
-          .setValue(String(this.plugin.settings.port))
-          .onChange(async (value) => {
-            const port = parseInt(value, 10);
-            if (isNaN(port) || port < 1024 || port > 65535) return;
-            this.plugin.settings.port = port;
-            await this.plugin.saveSettings();
-            if (this.portRestartTimeout) window.clearTimeout(this.portRestartTimeout);
-            this.portRestartTimeout = window.setTimeout(() => {
-              this.plugin.restartServer();
-            }, 1000);
-          }),
-      );
+      .setDesc("Choose a port from 1024 to 65535. Apply to restart, then update your client URL.")
+      .addText((text) => text.setValue(draftPort).onChange((value) => {
+        draftPort = value.trim();
+      }))
+      .addButton((button) => button.setButtonText("Apply").onClick(async () => {
+        const port = Number(draftPort);
+        if (!/^\d+$/.test(draftPort) || !isServerPort(port)) {
+          new Notice("Enter a whole number from 1024 to 65535.");
+          return;
+        }
+        if (port === this.plugin.settings.port) return;
+        this.plugin.settings.port = port;
+        await this.plugin.saveSettings();
+        endpoint.setDesc(localEndpoint(port));
+        this.plugin.restartServer();
+      }));
 
     new Setting(containerEl)
       .setName("Listen address")
       .setDesc(
-        'Network interface to bind (127.0.0.1 = local only, 0.0.0.0 = all interfaces); server restarts on change.',
+        'Use 127.0.0.1 for clients on this computer. Choosing 0.0.0.0 exposes the server on all IPv4 interfaces.',
       )
       .addDropdown((dropdown) =>
         dropdown
@@ -67,7 +78,7 @@ export class McpSettingTab extends PluginSettingTab {
           .setValue(this.plugin.settings.requireAuth)
           .onChange(async (value) => {
             if (!value) {
-              new Notice("Authentication disabled — any local process can access your vault");
+              new Notice("Authentication disabled — any client that can reach the server can access your vault");
             }
             this.plugin.settings.requireAuth = value;
             await this.plugin.saveSettings();

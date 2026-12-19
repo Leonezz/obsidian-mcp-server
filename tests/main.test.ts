@@ -1,6 +1,6 @@
 import McpPlugin from '../src/main';
 import { Plugin } from 'obsidian';
-import { DEFAULT_SETTINGS } from '../src/types';
+import { DEFAULT_SETTINGS, localEndpoint } from '../src/types';
 
 describe('McpPlugin', () => {
     let app: any;
@@ -25,6 +25,20 @@ describe('McpPlugin', () => {
             },
         };
         plugin = new McpPlugin(app, {} as any);
+    });
+
+    test.each([1023, 65536, 3000.5, '3000abc', null])('rejects invalid port %p', async port => {
+        plugin.loadData = jest.fn().mockResolvedValue({ settings: { port } });
+        await plugin.loadSettings();
+        expect(plugin.settings.port).toBe(27123);
+        expect(plugin.settings.listenAddress).toBe('127.0.0.1');
+    });
+
+    test.each([1024, 27123, 65535])('keeps the local URL on loopback for port %i', async port => {
+        plugin.loadData = jest.fn().mockResolvedValue({ settings: { port, listenAddress: '0.0.0.0', authToken: 'private' } });
+        await plugin.loadSettings();
+        expect(plugin.settings.listenAddress).toBe('0.0.0.0');
+        expect(localEndpoint(plugin.settings.port)).toBe(`http://127.0.0.1:${port}/mcp`);
     });
 
     test('should be an instance of Plugin', () => {

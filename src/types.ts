@@ -1,3 +1,11 @@
+export function isServerPort(value: unknown): value is number {
+  return typeof value === "number" && Number.isInteger(value) && value >= 1024 && value <= 65535;
+}
+
+export function localEndpoint(port: number): string {
+  return `http://127.0.0.1:${port}/mcp`;
+}
+
 export interface McpPluginSettings {
   port: number;
   listenAddress: string;

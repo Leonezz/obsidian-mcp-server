@@ -4,12 +4,14 @@
 
 [Install from Community Plugins](https://community.obsidian.md/plugins/mcp-server) · [Client guides and agent prompts](https://obsidian-mcp.zhuwenq.cc/#clients) · [Share feedback](https://github.com/Leonezz/obsidian-mcp-server/issues/63)
 
+[![Obsidian MCP Server on Glama](https://glama.ai/mcp/servers/Leonezz/obsidian-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/Leonezz/obsidian-mcp-server)
+
 > **Status:** Beta
 
 ## Quick start
 
 1. Install and enable **MCP Server** in Obsidian Desktop. Keep Obsidian open.
-2. Check the port in the plugin settings. The default endpoint is `http://localhost:27123/mcp`. Enter your token locally wherever the examples show `YOUR_TOKEN`. Keep it out of chats and version control.
+2. In **Settings → MCP Server**, select **Copy URL** for this computer (default `http://127.0.0.1:27123/mcp`). If another app uses the port, enter a free port, select **Apply**, and copy the new URL into your client. Enter your token locally wherever the examples show `YOUR_TOKEN`. Keep it out of chats and version control.
 3. Follow the setup for [Claude Code](#claude-code), [Cursor](#cursor), [Windsurf](#windsurf), [Claude Desktop](#claude-desktop) or [OpenClaw](#openclaw).
 4. Open a sample note and ask: “Use the Obsidian MCP tool `get_active_file` to summarize this note in three bullets.” Check the tool call and compare the summary with the note.
 

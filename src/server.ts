@@ -149,7 +149,7 @@ export class McpHttpServer {
       this.httpServer.on("error", (err: NodeJS.ErrnoException) => {
         if (err.code === "EADDRINUSE") {
           console.error(`[MCP] Port ${port} is already in use`);
-          new Notice(`MCP Error: Port ${port} busy`);
+          new Notice(`Port ${port} is in use. Choose another port in MCP Server settings, then update your client URL.`);
         } else {
           console.error(`[MCP] Server error: ${err.message}`);
           new Notice(`MCP Server Error: ${err.message}`);

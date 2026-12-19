@@ -1,6 +1,6 @@
 import * as crypto from "crypto";
 import { Plugin } from "obsidian";
-import { McpPluginSettings, DEFAULT_SETTINGS, ToolUsageStats } from "./types";
+import { McpPluginSettings, DEFAULT_SETTINGS, isServerPort, ToolUsageStats } from "./types";
 import { SecurityManager } from "./security";
 import { McpHttpServer } from "./server";
 import { McpSettingTab } from "./settings";
@@ -63,7 +63,7 @@ export default class McpPlugin extends Plugin {
       this.toolStats = {};
     }
 
-    if (this.settings.port < 1024 || this.settings.port > 65535) {
+    if (!isServerPort(this.settings.port)) {
       this.settings.port = DEFAULT_SETTINGS.port;
     }
     const validAddresses = ["127.0.0.1", "0.0.0.0"];
