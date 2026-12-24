@@ -10,6 +10,8 @@
 
 ## Quick start
 
+Follow the [first connection walkthrough](https://obsidian-mcp.zhuwenq.cc/getting-started/), try a sample note in [Claude Code](https://obsidian-mcp.zhuwenq.cc/claude-code/), [Codex](https://obsidian-mcp.zhuwenq.cc/codex/) or [VS Code](https://obsidian-mcp.zhuwenq.cc/vs-code/), or [diagnose a failed connection](https://obsidian-mcp.zhuwenq.cc/troubleshooting/).
+
 1. Install and enable **MCP Server** in Obsidian Desktop. Keep Obsidian open.
 2. In **Settings → MCP Server**, select **Copy URL** for this computer (default `http://127.0.0.1:27123/mcp`). If another app uses the port, enter a free port, select **Apply**, and copy the new URL into your client. Enter your token locally wherever the examples show `YOUR_TOKEN`. Keep it out of chats and version control.
 3. Follow the setup for [Claude Code](#claude-code), [Cursor](#cursor), [Windsurf](#windsurf), [Claude Desktop](#claude-desktop) or [OpenClaw](#openclaw).

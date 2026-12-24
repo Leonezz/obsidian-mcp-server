@@ -39,3 +39,11 @@ button{background:#593ac0;color:white;padding:11px 16px;font:600 15px system-ui;
 button:hover{background:#412498}
 details[open]{max-width:100%}
 details pre{max-width:760px}
+.walkthroughs{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;padding:0;margin:20px 0 32px;max-width:790px}
+.walkthroughs a{display:inline-block;padding:4px 0}
+article .lede{font-size:1.18em;line-height:1.5}
+article h1{line-height:1.06}
+article h2{line-height:1.16}
+article blockquote{border-left:4px solid #6142ba;line-height:1.6}
+pre{overflow-wrap:anywhere;tab-size:2}
+@media(max-width:480px){article h1{font-size:36px}article h2{font-size:28px}pre,blockquote{padding:14px}nav{row-gap:8px}}
