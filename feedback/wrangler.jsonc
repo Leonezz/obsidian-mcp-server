@@ -1,0 +1,14 @@
+{
+  "name": "obsidian-mcp-feedback",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "kv_namespaces": [
+    { "binding": "ANSWERS", "id": "38fa496ae22f4184aea82c4c2df6846f" }
+  ],
+  "ratelimits": [
+    { "name": "LIMIT", "namespace_id": "2712311", "simple": { "limit": 5, "period": 60 } }
+  ]
+}
