@@ -196,6 +196,28 @@ for(const client of clients.slice(1)){
  const article=walkthroughs[slug]
  pages.push([slug+'/',article.title,article.description,clientArticle(client)])
 }
+pages.push(['feedback/','How did it go?','Share anonymous feedback about connecting an AI client to Obsidian MCP Server.',`
+<p class="lede">Two quick questions about your last attempt. No sign-in required, even if you never got connected.</p>
+<form id="feedback" method="post" autocomplete="off">
+<label for="client">Which client did you try?</label>
+<select id="client" name="client" required>
+<option value="">Choose a client</option>
+${clients.map(([name,id])=>`<option value="${id}">${name}</option>`).join('')}
+<option value="other">Other</option>
+</select>
+<fieldset><legend>Did you get the task done?</legend>
+<label><input type="radio" name="result" value="yes" required> Yes</label>
+<label><input type="radio" name="result" value="partly"> Partly</label>
+<label><input type="radio" name="result" value="no"> No</label></fieldset>
+<label for="note">What did you try, and where did you get stuck? (optional)</label>
+<textarea id="note" name="note" maxlength="600" rows="4" aria-describedby="privacy" placeholder="I wanted to add tasks from a meeting to my daily note."></textarea>
+<input hidden name="website" tabindex="-1" autocomplete="off">
+<p id="privacy">600 characters max. Leave out private notes, names, file paths and tokens. Only your answers and the UTC date are saved privately for 90 days. Cloudflare processes connection data for delivery and rate limiting. Your IP address is not stored with your answers.</p>
+<button type="submit" disabled>Send anonymous feedback</button>
+<noscript>Enable JavaScript to submit privately.</noscript>
+</form>
+<p role="status" id="status" tabindex="-1"></p>
+<p>Prefer a public conversation? <a href="${repo}/issues/63">Reply on GitHub ↗</a></p>`])
 const schema={'@context':'https://schema.org','@type':'SoftwareApplication',name:'MCP Server',url:base,applicationCategory:'DeveloperApplication',operatingSystem:'Windows, macOS, Linux',downloadUrl:install,offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}}
 mkdirSync('public',{recursive:true})
 copyFileSync('site/style.css','public/style.css')
@@ -210,10 +232,10 @@ for(const [path,title,desc,body] of pages){
 ${path?'':'<meta name="google-site-verification" content="JestxvuHQvaaCAan17reXWjuHr2GiyZAx4kqCk-JRWo"><meta name="msvalidate.01" content="9BC5DBF51F013256E2A269B19E2F8B1C">'}
 <meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${base+path}">
 <link rel="stylesheet" href="${root}style.css">${path?'':'<script type="application/ld+json">'+JSON.stringify(schema)+'</script>'}</head>
-<body><header><a class="brand" href="${root}"><b>◈</b> Obsidian MCP Server</a><nav><a href="${root}getting-started/">Setup</a><a href="${root}#clients">Clients</a><a href="${root}faq/">FAQ</a><a href="${root}troubleshooting/">Troubleshooting</a></nav></header>
-<main>${path?'<article><small>OBSIDIAN MCP SERVER / GUIDE</small><h1>'+title+'</h1>'+body+'</article>':body}</main>
-<footer><a href="${repo}">GitHub ↗</a><a href="${repo}/issues/63">Share feedback ↗</a><a href="${root}sitemap.xml">Sitemap</a></footer><script>
-for(const button of document.querySelectorAll('button')){
+<body><header><a class="brand" href="${root}"><b>◈</b> Obsidian MCP Server</a><nav><a href="${root}getting-started/">Setup</a><a href="${root}#clients">Clients</a><a href="${root}faq/">FAQ</a><a href="${root}troubleshooting/">Troubleshooting</a><a href="${root}feedback/">Feedback</a></nav></header>
+<main>${path?'<article><small>OBSIDIAN MCP SERVER / ' + (path==='feedback/'?'FEEDBACK':'GUIDE') + '</small><h1>'+title+'</h1>'+body+'</article>':body}</main>
+<footer><a href="${repo}">GitHub ↗</a><a href="${root}feedback/">Share feedback</a><a href="${root}sitemap.xml">Sitemap</a></footer><script>
+for(const button of document.querySelectorAll('button[type=button]')){
  const label=button.textContent
  button.onclick=async()=>{
   const target=button.previousElementSibling
@@ -226,6 +248,35 @@ for(const button of document.querySelectorAll('button')){
   }
   setTimeout(()=>button.textContent=label,2200)
  }
+}
+const form=document.getElementById('feedback')
+if(form){
+ const send=form.querySelector('button')
+ const status=document.getElementById('status')
+ form.onsubmit=async event=>{
+  event.preventDefault()
+  if(send.disabled)return
+  send.disabled=true
+  status.textContent='Sending…'
+  try{
+   const response=await fetch('https://obsidian-mcp-feedback.bowiez.workers.dev/feedback',{
+    method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',
+    body:JSON.stringify(Object.fromEntries(new FormData(form))),signal:AbortSignal.timeout(15000)
+   })
+   if(response.status===201){
+    form.reset()
+    form.hidden=true
+    status.textContent='Thanks! Your feedback was saved privately.'
+    status.focus()
+    return
+   }
+   status.textContent=response.status===429?'Please wait a minute before trying again.':'Could not save your feedback. Check your answers and try again.'
+  }catch{
+   status.textContent='Could not confirm delivery. Check your connection and try again.'
+  }
+  send.disabled=false
+ }
+ send.disabled=false
 }
 </script></body></html>`)
 }

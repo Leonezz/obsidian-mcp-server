@@ -9,7 +9,7 @@ export default defineConfig([
         languageOptions: {
             parserOptions: {
                 projectService: {
-                    allowDefaultProject: ['eslint.config.mjs', 'esbuild.config.mjs', 'jest.config.js', 'site/build.mjs'],
+                    allowDefaultProject: ['eslint.config.mjs', 'esbuild.config.mjs', 'jest.config.js', 'site/build.mjs', 'feedback/worker.mjs'],
                 },
                 tsconfigRootDir: import.meta.dirname,
             },

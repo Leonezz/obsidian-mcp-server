@@ -304,6 +304,16 @@ export class McpSettingTab extends PluginSettingTab {
           }),
       );
 
+    new Setting(containerEl)
+      .setName("Feedback and support")
+      .setDesc("Share feedback without signing in, or star the project on GitHub. Both links open in your browser.")
+      .addButton((button) => button.setButtonText("Give feedback").onClick(() => {
+        window.open("https://obsidian-mcp.zhuwenq.cc/feedback/", "_blank", "noopener,noreferrer");
+      }))
+      .addButton((button) => button.setButtonText("Star on GitHub").onClick(() => {
+        window.open("https://github.com/Leonezz/obsidian-mcp-server", "_blank", "noopener,noreferrer");
+      }));
+
     // --- Sessions Section ---
     this.renderSessionsSection(containerEl);
 

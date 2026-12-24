@@ -47,3 +47,14 @@ article h2{line-height:1.16}
 article blockquote{border-left:4px solid #6142ba;line-height:1.6}
 pre{overflow-wrap:anywhere;tab-size:2}
 @media(max-width:480px){article h1{font-size:36px}article h2{font-size:28px}pre,blockquote{padding:14px}nav{row-gap:8px}}
+#feedback{margin:32px 0}
+#feedback label,legend{font-weight:600}
+select,textarea{display:block;width:100%;margin:10px 0;padding:12px;border:1px solid #90899f;border-radius:10px;background:white;font:inherit;color:inherit}
+textarea{resize:vertical}
+fieldset{border:none;padding:0;margin:26px 0}
+legend{padding:0}
+fieldset label{display:inline-block;margin:10px 6px 0 0;padding:10px 14px;background:#eeeaf9;border-radius:10px;cursor:pointer}
+input[type=radio]{accent-color:#593ac0}
+#privacy{font-size:14px}
+#status:not(:empty){padding:16px;background:#ece8fc;border-radius:10px}
+button:disabled{opacity:.65;cursor:wait}
